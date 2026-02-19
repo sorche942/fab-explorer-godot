@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://b8x8x8x8x8x88"]
+
+[ext_resource type="Script" uid="uid://byd1v111f51lo" path="res://fab_explorer.gd" id="1_x8x8x"]
+[ext_resource type="Script" uid="uid://b32qle81yb1my" path="res://renderer.gd" id="2_y9y9y"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kxcne"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_1ujvy"]
+sky_material = SubResource("ProceduralSkyMaterial_kxcne")
+
+[sub_resource type="Environment" id="Environment_dwufm"]
+background_mode = 2
+sky = SubResource("Sky_1ujvy")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="FabExplorer" type="Control" unique_id=720380784]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x8x8x")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1172144631]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Toolbar" type="HBoxContainer" parent="VBox" unique_id=1431846401]
+layout_mode = 2
+
+[node name="LoadButton" type="Button" parent="VBox/Toolbar" unique_id=156491609]
+layout_mode = 2
+text = "Load DATA_01"
+
+[node name="HSplit" type="HSplitContainer" parent="VBox" unique_id=304363704]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FabList" type="ItemList" parent="VBox/HSplit" unique_id=927342321]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Details" type="VBoxContainer" parent="VBox/HSplit" unique_id=911755285]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PreviewContainer" type="SubViewportContainer" parent="VBox/HSplit/Details" unique_id=644701322]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="VBox/HSplit/Details/PreviewContainer" unique_id=315214308]
+handle_input_locally = false
+size = Vector2i(940, 252)
+render_target_update_mode = 4
+
+[node name="Renderer" type="Node3D" parent="VBox/HSplit/Details/PreviewContainer/SubViewport" unique_id=1337634001]
+script = ExtResource("2_y9y9y")
+
+[node name="Pivot" type="Node3D" parent="VBox/HSplit/Details/PreviewContainer/SubViewport/Renderer" unique_id=34249958]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VBox/HSplit/Details/PreviewContainer/SubViewport/Renderer/Pivot" unique_id=1275761181]
+
+[node name="Camera3D" type="Camera3D" parent="VBox/HSplit/Details/PreviewContainer/SubViewport/Renderer" unique_id=1008673068]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 2, 4)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="VBox/HSplit/Details/PreviewContainer/SubViewport/Renderer" unique_id=2104076910]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="VBox/HSplit/Details/PreviewContainer/SubViewport/Renderer" unique_id=2021487513]
+environment = SubResource("Environment_dwufm")
+
+[node name="Hierarchy" type="Tree" parent="VBox/HSplit/Details" unique_id=303157439]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+column_titles_visible = true
+
+[node name="Log" type="RichTextLabel" parent="VBox/HSplit/Details" unique_id=2060681035]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Log initialized..."
